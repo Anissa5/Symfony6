@@ -7,8 +7,11 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Doctrine\DBAL\Types\Types;
+use Symfony\Component\Validator\Constraints as Assert;
+use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 
 #[ORM\Entity(repositoryClass: ProgramRepository::class)]
+#[UniqueEntity(fields: ['name'], message: 'ce titre existe déjà')]
 class Program
 {
     #[ORM\Id]
@@ -17,9 +20,13 @@ class Program
     private ?int $id = null;
 
     #[ORM\Column(length: 255)]
+    #[Assert\NotBlank(message: 'Le titre ne doit pas être vide.')]
+    #[Assert\Length(max: 254, maxMessage: 'Le titre doit faire moins de 255 caractères.')]
     private ?string $name = null;
 
     #[ORM\Column(type: Types::TEXT)]
+    #[Assert\NotBlank(message: 'Le synopsis ne doit pas être vide.')]
+    #[Assert\Regex(pattern: '/plus belle la vie/i', match: false, message: 'On parle de vraies séries ici')]
     private ?string $description = null;
 
     #[ORM\Column(length: 500, nullable: true)]
