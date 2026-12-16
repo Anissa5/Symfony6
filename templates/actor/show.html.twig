@@ -1,0 +1,25 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ actor.name }}{% endblock %}
+
+{% block body %}
+    <h1>{{ actor.name }}</h1>
+
+    <h2 class="mt-4">Séries associées</h2>
+
+    <ul>
+        {% for program in actor.programs %}
+            <li>
+                <a href="{{ path('program_show', {id: program.id}) }}">
+                    {{ program.name }}
+                </a>
+            </li>
+        {% else %}
+            <li>Aucune série pour cet acteur.</li>
+        {% endfor %}
+    </ul>
+
+    <a href="{{ path('program_index') }}">
+        Retour à la liste des programmes
+    </a>
+{% endblock %}
